@@ -64,27 +64,43 @@ class ProductsTable
                     ->toggledHiddenByDefault(),
             ])
             ->filters([
-                                //
-                            ])
+                //
+            ])
             ->recordActions([
-                                // ViewAction::make()->label(''),
-                                EditAction::make()->label('Edit'),
-                                DeleteAction::make()->label('Delete'),
-                                // Custom action ikut record
-                                // Action::make('detail')
-                                //     ->label('Detail')
-                                //     ->icon('heroicon-o-eye')
-                                //     ->url(fn ($record) => DetailProduct::getUrl(['record' => $record->id]))
-                                //     ->openUrlInNewTab(),
-                                // ->url(MyCustomPage::getUrl()), // terus guna Filament Page
-                                // ->url(route('filament.admin.pages.my-custom-page')), // kalau nak route biasa
-                                // ->url(ProductResource::getUrl('detail', ['record' => $this->record])),
-                                // ->url(ProductResource::getUrl()),
-                            ])
+                // ViewAction::make()->label(''),
+                EditAction::make()->visible(fn(): bool => auth()->user()->hasPermissionTo('edit-products')),
+                DeleteAction::make()->visible(fn(): bool => auth()->user()->hasPermissionTo('delete-products')),
+                // EditAction::make()->visible(function (): bool {
+                //     $user = auth()->user();
+                //     $permissions = $user->getAllPermissions()->pluck('name')->toArray();
+                //     return in_array('edit-products', $permissions);
+                // }),
+
+                //  php artisan permission:cache-reset
+
+                // DeleteAction::make()->visible(function (): bool {
+                //     // dd(auth()->user()->hasPermissionTo('delete-products'));
+                //     // dd(auth()->user()->getAllPermissions()->pluck('name')->toArray());
+                //     $user = auth()->user();
+                //     $permissions = $user->getAllPermissions()->pluck('name')->toArray();
+                //     return in_array('delete-products', $permissions);
+                // }),
+
+                // Custom action ikut record
+                // Action::make('detail')
+                //     ->label('Detail')
+                //     ->icon('heroicon-o-eye')
+                //     ->url(fn ($record) => DetailProduct::getUrl(['record' => $record->id]))
+                //     ->openUrlInNewTab(),
+                // ->url(MyCustomPage::getUrl()), // terus guna Filament Page
+                // ->url(route('filament.admin.pages.my-custom-page')), // kalau nak route biasa
+                // ->url(ProductResource::getUrl('detail', ['record' => $this->record])),
+                // ->url(ProductResource::getUrl()),
+            ])
             ->toolbarActions([
-                                BulkActionGroup::make([
-                                    DeleteBulkAction::make(),
-                                ]),
-                            ]);
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
     }
 }

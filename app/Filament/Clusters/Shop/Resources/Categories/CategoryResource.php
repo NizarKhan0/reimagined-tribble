@@ -12,11 +12,12 @@ use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use App\Filament\Clusters\Shop\ShopCluster;
 use Filament\Pages\Enums\SubNavigationPosition;
-use App\Filament\Resources\Categories\Schemas\CategoryForm;
-use App\Filament\Resources\Categories\Tables\CategoriesTable;
 use App\Filament\Clusters\Shop\Resources\Categories\Pages\EditCategory;
 use App\Filament\Clusters\Shop\Resources\Categories\Pages\CreateCategory;
 use App\Filament\Clusters\Shop\Resources\Categories\Pages\ListCategories;
+use App\Filament\Clusters\Shop\Resources\Categories\Schemas\CategoryForm;
+use App\Filament\Clusters\Shop\Resources\Categories\Tables\CategoriesTable;
+
 
 class CategoryResource extends Resource
 {

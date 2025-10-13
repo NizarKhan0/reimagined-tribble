@@ -56,14 +56,40 @@ class PermissionsRelationManager extends RelationManager
             ->headerActions([
                 CreateAction::make(),
                 // AttachAction::make(),
+                // AttachAction::make()
+                //         ->preloadRecordSelect()
+                //         ->multiple(),
                 AttachAction::make()
-                        ->preloadRecordSelect()
-                        ->multiple(),
+                    ->preloadRecordSelect()
+                    ->multiple()
+                    ->after(function ($action, $record, $data) {
+                        // Auto sync relationship
+                        // $this->getOwnerRecord() ialah helper method yang disediakan oleh Filament untuk ambil model “parent” (dalam kes ni — Role).
+                        $role = $this->getOwnerRecord();
+                        // dd($role);
+                        //givePermissionTo() method ni datang dari Spatie Permission package untuk bagi permission kat role
+                        $role->givePermissionTo($record);
+
+                        // Flush cache
+                        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+                    }),
             ])
             ->recordActions([
                 EditAction::make(),
-                DetachAction::make(),
                 DeleteAction::make(),
+                DetachAction::make()
+                    ->after(function ($action, $record) {
+                        // Auto sync relationship
+                        // $this->getOwnerRecord() ialah helper method yang disediakan oleh Filament untuk ambil model “parent” (dalam kes ni — Role).
+                        $role = $this->getOwnerRecord();
+                        // dd($role);
+                        //revokePermissionTo() method ni datang dari Spatie Permission package untuk revoke permission kat role
+                        $role->revokePermissionTo($record);
+
+                         // Flush cache
+                        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+                        $action->success();
+                    }),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

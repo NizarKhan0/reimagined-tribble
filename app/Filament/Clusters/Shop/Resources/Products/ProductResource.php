@@ -11,14 +11,15 @@ use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use App\Filament\Clusters\Shop\ShopCluster;
 use Filament\Pages\Enums\SubNavigationPosition;
-use App\Filament\Resources\Products\Schemas\ProductForm;
-use App\Filament\Resources\Products\Tables\ProductsTable;
-use App\Filament\Resources\Products\Schemas\ProductInfolist;
 use App\Filament\Clusters\Shop\Resources\Products\Pages\EditProduct;
 use App\Filament\Clusters\Shop\Resources\Products\Pages\ViewProduct;
 use App\Filament\Clusters\Shop\Resources\Products\Pages\ListProducts;
 use App\Filament\Clusters\Shop\Resources\Products\Pages\CreateProduct;
 use App\Filament\Clusters\Shop\Resources\Products\Pages\DetailProduct;
+use App\Filament\Clusters\Shop\Resources\Products\Schemas\ProductForm;
+use App\Filament\Clusters\Shop\Resources\Products\Tables\ProductsTable;
+use App\Filament\Clusters\Shop\Resources\Products\Schemas\ProductInfolist;
+
 
 
 class ProductResource extends Resource
@@ -28,6 +29,7 @@ class ProductResource extends Resource
     //     return auth()->user()->hasAnyRole(['superadmin', 'cosplayer']);
     // }
     protected static ?string $cluster = ShopCluster::class;
+    // protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::End;
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
     protected static ?string $model = Product::class;
 

@@ -175,6 +175,166 @@
             background-color: #ffffff;
             background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d1d5db' fill-opacity='0.2' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
         }
+
+        /* Anime-style card styling */
+        .anime-card {
+            position: relative;
+            background: linear-gradient(145deg, #ffffff, #f5f7ff);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: none;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .anime-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .anime-card-image {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .anime-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .anime-card:hover .anime-card-image img {
+            transform: scale(1.1);
+        }
+
+        .anime-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+            padding: 20px;
+            color: white;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .anime-card:hover .anime-card-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .anime-card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+        }
+
+        .anime-card-content {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .anime-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .anime-card-subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .anime-card-stats {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .anime-card-rating {
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+        }
+
+        .anime-card-products {
+            display: flex;
+            align-items: center;
+        }
+
+        .anime-card-divider {
+            margin: 0 8px;
+            color: #d1d5db;
+        }
+
+        .anime-card-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .anime-card-button:hover {
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .anime-card-popular {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+        }
     </style>
 </head>
 
@@ -257,84 +417,127 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    <!-- Cosplayer Cards -->
-                    <div class="shadcn-card cursor-pointer group" onclick="showMerch(1)">
-                        <div class="aspect-square overflow-hidden">
+                    <!-- Cosplayer Cards with Anime Style -->
+                    <div class="anime-card cursor-pointer group" onclick="showMerch(1)">
+                        <div class="anime-card-image">
                             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80"
-                                alt="Miko Chan"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                alt="Miko Chan">
+                            <div class="anime-card-overlay">
+                                <p class="text-sm">Klik untuk melihat merchandise eksklusif!</p>
+                            </div>
+                            <div class="anime-card-badge">
+                                <i class="fas fa-fire mr-1"></i> Trending
+                            </div>
+                            <div class="anime-card-popular">
+                                <i class="fas fa-crown mr-1"></i> Popular
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold text-lg">Miko Chan</h3>
-                            <p class="text-sm text-muted-foreground">Cosplayer Anime</p>
-                            <div class="flex items-center mt-4 text-sm text-muted-foreground">
-                                <div class="flex items-center mr-4">
+                        <div class="anime-card-content">
+                            <h3 class="anime-card-title">Miko Chan</h3>
+                            <p class="anime-card-subtitle">Cosplayer Anime</p>
+                            <div class="anime-card-stats">
+                                <div class="anime-card-rating">
                                     <i class="fas fa-star text-yellow-400 mr-1"></i>
                                     <span>4.9</span>
                                 </div>
-                                <span>•</span>
-                                <span class="ml-4">25 Produk</span>
+                                <span class="anime-card-divider">•</span>
+                                <div class="anime-card-products">
+                                    <span>25 Produk</span>
+                                </div>
                             </div>
+                            <button class="anime-card-button">
+                                Lihat Merchandise
+                            </button>
                         </div>
                     </div>
 
-                    <div class="shadcn-card cursor-pointer group" onclick="showMerch(2)">
-                        <div class="aspect-square overflow-hidden">
+                    <div class="anime-card cursor-pointer group" onclick="showMerch(2)">
+                        <div class="anime-card-image">
                             <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80"
-                                alt="Ryu Takahashi"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                alt="Ryu Takahashi">
+                            <div class="anime-card-overlay">
+                                <p class="text-sm">Klik untuk melihat merchandise eksklusif!</p>
+                            </div>
+                            <div class="anime-card-badge">
+                                <i class="fas fa-gamepad mr-1"></i> Game
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold text-lg">Ryu Takahashi</h3>
-                            <p class="text-sm text-muted-foreground">Cosplayer Game</p>
-                            <div class="flex items-center mt-4 text-sm text-muted-foreground">
-                                <div class="flex items-center mr-4">
+                        <div class="anime-card-content">
+                            <h3 class="anime-card-title">Ryu Takahashi</h3>
+                            <p class="anime-card-subtitle">Cosplayer Game</p>
+                            <div class="anime-card-stats">
+                                <div class="anime-card-rating">
                                     <i class="fas fa-star text-yellow-400 mr-1"></i>
                                     <span>4.7</span>
                                 </div>
-                                <span>•</span>
-                                <span class="ml-4">18 Produk</span>
+                                <span class="anime-card-divider">•</span>
+                                <div class="anime-card-products">
+                                    <span>18 Produk</span>
+                                </div>
                             </div>
+                            <button class="anime-card-button">
+                                Lihat Merchandise
+                            </button>
                         </div>
                     </div>
 
-                    <div class="shadcn-card cursor-pointer group" onclick="showMerch(3)">
-                        <div class="aspect-square overflow-hidden">
+                    <div class="anime-card cursor-pointer group" onclick="showMerch(3)">
+                        <div class="anime-card-image">
                             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80"
-                                alt="Sakura Miyu"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                alt="Sakura Miyu">
+                            <div class="anime-card-overlay">
+                                <p class="text-sm">Klik untuk melihat merchandise eksklusif!</p>
+                            </div>
+                            <div class="anime-card-badge">
+                                <i class="fas fa-heart mr-1"></i> Anime
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold text-lg">Sakura Miyu</h3>
-                            <p class="text-sm text-muted-foreground">Cosplayer Anime</p>
-                            <div class="flex items-center mt-4 text-sm text-muted-foreground">
-                                <div class="flex items-center mr-4">
+                        <div class="anime-card-content">
+                            <h3 class="anime-card-title">Sakura Miyu</h3>
+                            <p class="anime-card-subtitle">Cosplayer Anime</p>
+                            <div class="anime-card-stats">
+                                <div class="anime-card-rating">
                                     <i class="fas fa-star text-yellow-400 mr-1"></i>
                                     <span>4.8</span>
                                 </div>
-                                <span>•</span>
-                                <span class="ml-4">22 Produk</span>
+                                <span class="anime-card-divider">•</span>
+                                <div class="anime-card-products">
+                                    <span>22 Produk</span>
+                                </div>
                             </div>
+                            <button class="anime-card-button">
+                                Lihat Merchandise
+                            </button>
                         </div>
                     </div>
 
-                    <div class="shadcn-card cursor-pointer group" onclick="showMerch(4)">
-                        <div class="aspect-square overflow-hidden">
+                    <div class="anime-card cursor-pointer group" onclick="showMerch(4)">
+                        <div class="anime-card-image">
                             <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80"
-                                alt="Hana Kimura"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                alt="Hana Kimura">
+                            <div class="anime-card-overlay">
+                                <p class="text-sm">Klik untuk melihat merchandise eksklusif!</p>
+                            </div>
+                            <div class="anime-card-badge">
+                                <i class="fas fa-book mr-1"></i> Manga
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold text-lg">Hana Kimura</h3>
-                            <p class="text-sm text-muted-foreground">Cosplayer Manga</p>
-                            <div class="flex items-center mt-4 text-sm text-muted-foreground">
-                                <div class="flex items-center mr-4">
+                        <div class="anime-card-content">
+                            <h3 class="anime-card-title">Hana Kimura</h3>
+                            <p class="anime-card-subtitle">Cosplayer Manga</p>
+                            <div class="anime-card-stats">
+                                <div class="anime-card-rating">
                                     <i class="fas fa-star text-yellow-400 mr-1"></i>
                                     <span>4.6</span>
                                 </div>
-                                <span>•</span>
-                                <span class="ml-4">15 Produk</span>
+                                <span class="anime-card-divider">•</span>
+                                <div class="anime-card-products">
+                                    <span>15 Produk</span>
+                                </div>
                             </div>
+                            <button class="anime-card-button">
+                                Lihat Merchandise
+                            </button>
                         </div>
                     </div>
                 </div>

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clusters\Shop\Resources\Categories\Schemas;
 
+use App\Models\Category;
 use Illuminate\Support\Str;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\TextInput;
@@ -14,12 +15,26 @@ class CategoryForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->required()
+                    ->maxLength(255)
                     ->live(onBlur: true)
-                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
-                    ->required(),
+                    ->afterStateUpdated(function (string $operation, $state, Set $set): void {
+                        if ($operation !== 'create') {
+                            return;
+                        }
+
+                        $set('slug', Str::slug($state));
+                    }),
+
                 TextInput::make('slug')
-                    ->unique(ignoreRecord: true)
-                    ->readonly(),
+                    ->disabled()
+                    ->dehydrated()
+                    ->required()
+                    ->maxLength(255)
+                    ->unique(Category::class, 'slug', ignoreRecord: true),
+
+                TextInput::make('description')
+                    ->columnSpan('full'),
             ]);
     }
 }
